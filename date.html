@@ -1,0 +1,221 @@
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our First Date 💗</title>
+
+
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  color: #642747;
+  background: #fff5f8;
+}
+
+header {
+  padding: 18px;
+  background: white;
+  color: #ff4f87;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.hero {
+  padding: 90px 20px;
+  background: linear-gradient(135deg, #ffc6d9, #fff0d9);
+}
+
+h1 {
+  font-size: 42px;
+}
+
+p {
+  line-height: 1.8;
+}
+
+section {
+  padding: 45px 20px;
+}
+
+.card {
+  max-width: 550px;
+  margin: 20px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 5px 20px #e8b6c8;
+}
+
+input {
+  width: 90%;
+  max-width: 350px;
+  padding: 13px;
+  border: 2px solid pink;
+  border-radius: 12px;
+  font-size: 16px;
+}
+
+button {
+  padding: 13px 22px;
+  margin: 8px;
+  border: none;
+  border-radius: 25px;
+  background: #ff5488;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+.yes {
+  background: #159968;
+}
+
+.no {
+  background: white;
+  color: #642747;
+  border: 1px solid pink;
+}
+
+#message {
+  font-size: 20px;
+  font-weight: bold;
+  margin-top: 25px;
+}
+
+footer {
+  padding: 25px;
+  background: white;
+}
+</style>
+</head>
+
+<body>
+
+<header>💗 Our First Date 💗</header>
+
+<div class="hero">
+  <h1>Hey, Beautiful! 🌸</h1>
+  <p>
+    I have a tiny question for you... 💌<br>
+    Don't worry, it's not an exam! 😂
+  </p>
+  <button onclick="goToQuestion()">
+    Tell me! 💗
+  </button>
+</div>
+
+<section>
+  <div class="card">
+    <h2>A Little Message For You 💌</h2>
+
+    <p>
+      I think you're really special.<br>
+      So I made this little website
+      instead of writing a boring message. 😎
+    </p>
+
+    <p>
+      I'd love to spend some time with you,
+      talk, laugh and get to know you better.
+    </p>
+
+    <input
+      id="name"
+      type="text"
+      placeholder="What's your name? (optional)"
+      oninput="updateName()"
+    >
+  </div>
+</section>
+
+<section>
+  <h2>Our Possible Date Plan ☕</h2>
+
+  <div class="card">
+    <h3>📍 Place</h3>
+    A cute café or somewhere you like.
+  </div>
+
+  <div class="card">
+    <h3>🍰 Food</h3>
+    Snacks, coffee and maybe dessert!
+  </div>
+
+  <div class="card">
+    <h3>😂 Activity</h3>
+    Talking, laughing and terrible jokes.
+  </div>
+</section>
+
+<section id="question"
+style="background:#ffe0eb">
+
+  <h1 id="questionTitle">
+    Will you go on a date with me? ❤️
+  </h1>
+
+  <p>No pressure. Choose what you really feel. 😊</p>
+
+  <button class="yes" onclick="answer('yes')">
+    Yes! 💖
+  </button>
+
+  <button onclick="answer('maybe')">
+    Maybe... 😊
+  </button>
+
+  <button class="no" onclick="answer('no')">
+    No, thank you
+  </button>
+
+  <div id="message"></div>
+
+</section>
+
+<footer>
+  Made with courage and a little bit of code 💗
+</footer>
+
+<script>
+function updateName() {
+  let name = document.getElementById("name").value.trim();
+
+  document.getElementById("questionTitle").textContent =
+    name
+      ? name + ", will you go on a date with me? ❤️"
+      : "Will you go on a date with me? ❤️";
+}
+
+function goToQuestion() {
+  document.getElementById("question")
+    .scrollIntoView({ behavior: "smooth" });
+}
+
+function answer(choice) {
+  let message = document.getElementById("message");
+
+  if (choice === "yes") {
+    message.textContent =
+      "YAY! 🎉 Let's choose a place and time together! 💗";
+  } else if (choice === "maybe") {
+    message.textContent =
+      "That's okay! 😊 Take your time. No pressure. 🌸";
+  } else {
+    message.textContent =
+      "Thanks for being honest. I respect your answer. 💛";
+  }
+}
+</script>
+
+</body>
+</html>
